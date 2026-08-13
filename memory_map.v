@@ -56,7 +56,7 @@ module memory_map #(
 	oam_controller oam (.clk(clk), .oam_addr_in(mem_addr_in), .oam_data_in(mem_data_in), .oam_data_out(d_oam_data_out), .oam_we(oam_we));
 	io_controller io (.clk(clk), .io_addr_in(mem_addr_in), .io_data_in(mem_data_in), .io_data_out(d_io_data_out), .io_we(io_we));
 	hram_controller hram (.clk(clk), .hram_addr_in(mem_addr_in), .hram_data_in(mem_data_in), .hram_data_out(d_hram_data_out), .hram_we(hram_we));
-	ie_register ie (.clk(clk), .ie_addr_in(mem_addr_in), .ie_data_in(mem_data_in), .ie_data_out(d_ie_data_out), .ie_we(ie_we));
+	ie_register ie (.clk(clk), .resetn(resetn), .ie_data_in(mem_data_in), .ie_data_out(d_ie_data_out), .ie_we(ie_we));
 	
 	reg [3:0] d_zone;
 	reg d_load;
