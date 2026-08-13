@@ -58,32 +58,20 @@ module memory_map #(
 	hram_controller hram (.clk(clk), .hram_addr_in(mem_addr_in), .hram_data_in(mem_data_in), .hram_data_out(d_hram_data_out), .hram_we(hram_we));
 	ie_register ie (.clk(clk), .resetn(resetn), .ie_data_in(mem_data_in), .ie_data_out(d_ie_data_out), .ie_we(ie_we));
 	
-	reg [3:0] d_zone;
-	reg d_load;
-	
-	// Clocked to match external modules IO
-	always @(posedge clk) begin
-		d_zone <= zone;
-		d_load <= load;
-	end
-	
 	// Give data to external modules based on load instruction and memory-mapped outputs
+	// All memory outputs after one clock cycle
 	always @(*) begin
-		if (d_load) begin
-			case (d_zone)
-				ROM: mem_data_out = d_rom_data_out;
-				VRAM: mem_data_out = d_vram_data_out;
-				EXRAM: mem_data_out = d_exram_data_out;
-				WRAM: mem_data_out = d_wram_data_out;
-				OAM: mem_data_out = d_oam_data_out;
-				IO_REG: mem_data_out = d_io_data_out;
-				HRAM: mem_data_out = d_hram_data_out;
-				IE: mem_data_out = d_ie_data_out;
-				default: mem_data_out = 8'h00;
-			endcase
-		end else begin
-			mem_data_out = 8'h00;
-		end
+		case (d_zone)
+			ROM: mem_data_out = d_rom_data_out;
+			VRAM: mem_data_out = d_vram_data_out;
+			EXRAM: mem_data_out = d_exram_data_out;
+			WRAM: mem_data_out = d_wram_data_out;
+			OAM: mem_data_out = d_oam_data_out;
+			IO_REG: mem_data_out = d_io_data_out;
+			HRAM: mem_data_out = d_hram_data_out;
+			IE: mem_data_out = d_ie_data_out;
+			default: mem_data_out = 8'h00;
+		endcase
 	end
 	
 endmodule
