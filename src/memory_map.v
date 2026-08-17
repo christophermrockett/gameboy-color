@@ -38,6 +38,7 @@ module memory_map #(
 	wire [15:0] echo_map = (zone == ECHO) ? (mem_addr_in - 16'h2000) : mem_addr_in
 	
 	// Enable write bit logic for each module
+	wire rom_we = store && (zone == ROM);
 	wire vram_we = store && (zone == VRAM);
 	wire exram_we = store && (zone == EXRAM);
 	wire wram_we = store && (zone == WRAM || zone == ECHO);
@@ -49,7 +50,7 @@ module memory_map #(
 	wire [7:0] d_rom_data_out, d_vram_data_out, d_exram_data_out, d_wram_data_out, d_oam_data_out, d_io_data_out, d_hram_data_out, d_ie_data_out;
 	
 	// Set module input and outputs
-	rom_controller #(.ROM_FILE(GAME)) rom (.clk(clk), .rom_addr_in(mem_addr_in), .rom_data_out(d_rom_data_out));
+	rom_controller #(.ROM_FILE(GAME)) rom (.clk(clk), .resetn(resetn), .rom_data_in(rom_data_in), .rom_addr_in(rom_addr_in), .rom_data_out(d_rom_data_out));
 	vram_controller vram (.clk(clk), .vram_addr_in(mem_addr_in), .vram_data_in(mem_data_in), .vram_data_out(d_vram_data_out), .vram_we(vram_we));
 	external_ram_controller exram (.clk(clk), .exram_addr_in(mem_addr_in), .exram_data_in(mem_data_in), .exram_data_out(d_exram_data_out), .exram_we(exram_we));
 	wram_controller wram (.clk(clk), .wram_addr_in(echo_map), .wram_data_in(mem_data_in), .wram_data_out(d_wram_data_out), .wram_we(wram_we));
